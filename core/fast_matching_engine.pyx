@@ -12,8 +12,8 @@ cdef struct OrderC:
 
 cdef class FastMatchingEngine:
     """
-    A highly optimized Cython matching engine for nanosecond-level latency.
-    Bypasses the Python GIL for core matching logic.
+    A small Cython matching prototype using pre-allocated arrays. The caller must insert
+    orders in price priority; this class does not sort the book or release the GIL.
     """
     cdef OrderC* buy_orders
     cdef OrderC* sell_orders
